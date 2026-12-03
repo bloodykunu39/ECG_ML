@@ -50,10 +50,15 @@ Each subdirectory has its own README with further detail: [`data_prep/README.md`
 ## Installation
 
 ```bash
+# recommended: recreate the exact conda environment (Python 3.12.3, CUDA 12.8 torch)
+conda env create -f environment.yml
+conda activate ecg
+
+# or, without conda
 pip install -r requirements.txt
 ```
 
-Requires Python 3.8+, PyTorch/torchvision, NumPy, pandas, SciPy, scikit-learn, matplotlib, seaborn, `wfdb` (for reading the raw PhysioNet records) and `selfeeg` (for the 1D ResNet baseline). Experiments were run on an NVIDIA RTX 3050 (CUDA), with CPU fallback supported.
+`environment.yml` and `requirements.txt` are frozen from the environment the experiments were run in. Main dependencies: PyTorch/torchvision, NumPy, pandas, SciPy, scikit-learn, matplotlib, seaborn, `wfdb` (for reading the raw PhysioNet records) and `selfeeg` (for the 1D ResNet baseline). Experiments were run on an NVIDIA RTX 3050 (CUDA), with CPU fallback supported.
 
 ## Reproducing the experiments
 
